@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Meow ❤️</title>
+    <style>
+        * { box-sizing: border-box; } 
+        
+        body {
+            margin: 0;
+            background: black;
+            color: #00ff9f;
+            font-family: "Courier New", monospace;
+            overflow: hidden; 
+        }
+
+        #terminal, #boot, #login {
+            padding: 30px;
+            font-size: 1.1em;
+            line-height: 1.5;
+            height: 100vh;
+            width: 100vw;
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+
+        #terminal {
+            white-space: pre-wrap;
+            overflow-y: auto;
+            display: none;
+            padding-bottom: 350px; 
+            scrollbar-width: none;
+        }
+        #terminal::-webkit-scrollbar { display: none; }
+
+        #login {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 50;
+            background: black;
+        }
+
+        #login input {
+            background: black;
+            color: #00ff9f;
+            border: none;
+            border-bottom: 2px solid #00ff9f;
+            outline: none;
+            font-family: inherit;
+            font-size: 1.2em;
+            width: 150px;
+            margin-left: 10px;
+        }
+
+        #final {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.5);
+            font-size: 3.5em;
+            color: #ff4d6d;
+            text-align: center;
+            opacity: 0;
+            transition: all 1.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 100;
+            pointer-events: none;
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+        }
+
+        #final.show {
+            transform: translate(-50%, -50%) scale(1);
+            opacity: 1;
+        }
+
+        .glitch { animation: glitch 0.3s infinite; }
+
+        @keyframes glitch {
+            0% { transform: translate(-50%, -50%) translate(0); }
+            25% { transform: translate(-50%, -50%) translate(-3px,3px); }
+            50% { transform: translate(-50%, -50%) translate(3px,-3px); }
+            75% { transform: translate(-50%, -50%) translate(-3px,-3px); }
+        }
+
+        .heart {
+            position: fixed;
+            color: #ff4d6d;
+            font-size: 20px;
+            z-index: 50;
+            user-select: none;
+            animation: floatUp 5s linear forwards;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(105vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+        }
+
+        .line-wrapper { margin-bottom: 6px; min-height: 1.2em; display: block; width: 100%; }
+    </style>
+</head>
+<body>
+
+<div id="login">
+    <span>> ENTER PASSWORD:</span>
+    <input id="pass" type="password" autofocus autocomplete="off">
+</div>
+
+<div id="boot" style="display:none;"></div>
+<div id="terminal"></div>
+
+<div id="final">
+    YES ❤️<br>
+    <span style="font-size: 0.4em;">Forever, meow 🐾</span>
+</div>
+
+<audio id="bgMusic" src="instrumental_vibe.mp3" preload="auto"></audio>
+<audio id="typingSound" src="typing.mp3" preload="auto"></audio>
+
+<script>
+const PASSWORD = "1423";
+
+const login = document.getElementById("login");
+const passInput = document.getElementById("pass");
+const bootEl = document.getElementById("boot");
+const terminal = document.getElementById("terminal");
+const finalEl = document.getElementById("final");
+
+const typingSound = document.getElementById("typingSound");
+const bgMusic = document.getElementById("bgMusic");
+
+passInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+        if (passInput.value === PASSWORD) {
+            bgMusic.play().then(() => {
+                bgMusic.pause();
+                bgMusic.currentTime = 0; 
+            }).catch(e => console.log("Audio waiting..."));
+
+            login.style.display = "none";
+            startBoot();
+        } else {
+            passInput.value = "";
+            passInput.placeholder = "ACCESS DENIED";
+        }
+    }
+});
+
+const bootLines = [
+    ">>> CONNECTION ESTABLISHED...",
+    ">>> DECRYPTING HEART_OS...",
+    ">>> LOADING CORE_MEMORIES (AUG 16)...",
+    ">>> LOCATING ASSET: MEOW 🐾",
+    ">>> STATUS: UNIQUE_CONNECTION_FOUND",
+    ">>> STARTING LOVE_ENGINE..."
+];
+
+function startBoot() {
+    bootEl.style.display = "block";
+    let b = 0;
+    function run() {
+        if (b < bootLines.length) {
+            bootEl.innerHTML += `<div class="line-wrapper">${bootLines[b]}</div>`;
+            b++;
+            setTimeout(run, 500);
+        } else {
+            setTimeout(() => {
+                bootEl.style.display = "none";
+                startMain();
+            }, 800);
+        }
+    }
+    run();
+}
+
+const lines = [
+    "> running proposal.py...",
+    "",
+    "if (you == 'meow'):",
+    "    answer = 'YES ❤️'",
+    "",
+    "> sudo apt-get install future-with-you",
+    "> Reading package lists... Done",
+    "> Building dependency tree... Done",
+    "> All dependencies met: [Trust, Laughter, Aug 16]",
+    "",
+    "> sudo systemctl start love-forever.service",
+    "> Service Status: Active (Running since Aug 16)",
+    "",
+    "> df -h /my_heart",
+    "> Filesystem      Size  Used  Avail  Use%",
+    "> Love_Storage    INF   INF   0B     100% (Full of you)",
+    "",
+    "> ping meow...",
+    "> 64 bytes from meow: icmp_seq=1 ttl=64 time=0.01ms",
+    "> Status: Zero latency. Always on my mind.",
+    "",
+    "> ssh heart@meow",
+    "> Authenticating via Aug_16_Key...",
+    "> Warning: Meow added to the list of known hosts permanently.",
+    "",
+    "> chmod 700 /heart --user=meow",
+    "> Only you have the permissions to read my feelings.",
+    "",
+    "> checking vulnerabilities...",
+    "> ERROR 403: access to your heart denied ❌",
+    "> ...overriding security protocols...",
+    "> ACCESS GRANTED ❤️",
+    "",
+    "> checking system...",
+    "> ERROR 404: sadness not found 😜",
+    "> injecting love payload...",
+    "> success ✔",
+    "> WARNING: heart usage at 100% 💓",
+    "",
+    "> git init love",
+    "> git add meow",
+    "> git commit -m \"Aug 16: The luckiest day ever\"",
+    "> git push origin forever",
+    "",
+    "> uptime -p",
+    "> Status: up forever (No downtime planned)",
+    "",
+    "> debugging feelings...",
+    "> result: not a bug, it's love.",
+    "",
+    "> compiling emotions...",
+    "> build status: SUCCESS ✔",
+    "",
+    "> executing final_message.txt...",
+    "",
+    "I don’t just love you...",
+    "I admire you, I trust you, I feel at home with you.",
+    "",
+    "From Aug 16, something changed permanently.",
+    "You became my favorite notification,",
+    "my safest place, and my best line of code.",
+    "",
+    "You’re the only constant in my changing world,",
+    "the only variable I never want to replace.",
+    "",
+    "If life were an algorithm,",
+    "I’d choose you in every possible outcome.",
+    "",
+    "Even if everything crashes someday,",
+    "I’d rewrite my entire life just to run it with you.",
+    "",
+    "You’re not just my person,",
+    "you’re my safe server, my stable connection.",
+    "",
+    "If I had to brute-force the universe,",
+    "I’d still find you every single time.",
+    "",
+    "And yeah…",
+    "I may crash sometimes,",
+    "but I’ll always reboot for you ❤️",
+    "And Meow",
+    "I might be your bug 🐛",
+    "but I’m the one you’ll never want to fix 😜",
+    "",
+    "> system note:",
+    "heart permanently assigned to: meow 🐾",
+    "> final output:",
+    "I choose you.",
+    "Every single day ❤️"
+];
+
+// Optimized sound player
+function playTypingSound() {
+    const s = typingSound.cloneNode();
+    // Tiny volume variation adds to the "human" feel
+    s.volume = 0.07 + (Math.random() * 0.03); 
+    s.play().catch(()=>{});
+}
+
+function typeLine(lineText, callback) {
+    const lineDiv = document.createElement("div");
+    lineDiv.className = "line-wrapper";
+    terminal.appendChild(lineDiv);
+    
+    let charIndex = 0;
+    
+    function charLoop() {
+        if (charIndex < lineText.length) {
+            const char = lineText[charIndex];
+            lineDiv.textContent += char;
+            
+            if(char !== " ") playTypingSound();
+            
+            charIndex++;
+            terminal.scrollTop = terminal.scrollHeight;
+
+            // Human-like rhythm logic:
+            let delay = 35 + (Math.random() * 30); // Base speed variation
+            
+            if (char === " ") delay += 40;         // Pause slightly on spaces
+            if ([".", ",", "!", ":", ")"].includes(char)) delay += 200; // Pause longer on punctuation
+            
+            setTimeout(charLoop, delay);
+        } else {
+            callback();
+        }
+    }
+    charLoop();
+}
+
+function startMain() {
+    terminal.style.display = "block";
+    let lineIdx = 0;
+
+    function next() {
+        if (lineIdx < lines.length) {
+            typeLine(lines[lineIdx], () => {
+                lineIdx++;
+                // Slight pause between lines
+                setTimeout(next, 150 + (Math.random() * 200));
+            });
+        } else {
+            showFinal();
+        }
+    }
+    next();
+}
+
+function showFinal() {
+    finalEl.classList.add("glitch");
+    
+    setTimeout(() => {
+        finalEl.classList.remove("glitch");
+        bgMusic.volume = 0.7;
+        bgMusic.play().catch(err => console.log("Final playback failed", err));
+        finalEl.classList.add("show");
+        startHearts();
+    }, 800);
+}
+
+function startHearts() {
+    setInterval(() => {
+        const h = document.createElement("div");
+        h.className = "heart";
+        h.innerHTML = "❤️";
+        h.style.left = Math.random() * 100 + "vw";
+        document.body.appendChild(h);
+        setTimeout(() => h.remove(), 5000);
+    }, 400);
+}
+</script>
+
+</body>
+</html>
